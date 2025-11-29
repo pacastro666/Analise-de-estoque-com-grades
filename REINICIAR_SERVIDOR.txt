@@ -1,0 +1,46 @@
+═══════════════════════════════════════════════════════════════
+    ERRO DE TEMPLATE - SOLUÇÃO
+═══════════════════════════════════════════════════════════════
+
+O erro acontece porque o servidor Flask precisa ser REINICIADO
+após as alterações no código.
+
+PASSO A PASSO PARA RESOLVER:
+─────────────────────────────
+
+1. PARE O SERVIDOR ATUAL
+   ──────────────────────
+   Pressione Ctrl+C no terminal onde o servidor está rodando
+
+2. ATIVE O AMBIENTE VIRTUAL
+   ─────────────────────────
+   PowerShell:
+   .\venv\Scripts\Activate.ps1
+   
+   CMD:
+   ativar_venv.bat
+
+3. REINICIE O SERVIDOR
+   ────────────────────
+   python app.py
+
+4. ACESSE NO NAVEGADOR
+   ────────────────────
+   http://localhost:5000
+
+═══════════════════════════════════════════════════════════════
+
+VERIFICAÇÃO:
+────────────
+
+A configuração do template_folder já está correta no app.py:
+- BASE_DIR = diretório do app.py
+- TEMPLATE_DIR = app/templates
+- Flask configurado com template_folder=TEMPLATE_DIR
+
+Se ainda der erro após reiniciar, verifique se os arquivos existem:
+- app/templates/index.html
+- app/templates/dashboard.html
+
+═══════════════════════════════════════════════════════════════
+

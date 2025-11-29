@@ -1,0 +1,91 @@
+═══════════════════════════════════════════════════════════════
+    INSTALAÇÃO RÁPIDA - SISTEMA DE ANÁLISE DE ESTOQUE
+═══════════════════════════════════════════════════════════════
+
+1. ATIVAR O AMBIENTE VIRTUAL
+   ──────────────────────────
+   Windows (PowerShell):
+   .\venv\Scripts\Activate.ps1
+   
+   Windows (CMD):
+   venv\Scripts\activate.bat
+   
+   Ou use o arquivo: ativar_venv.bat
+
+2. VERIFICAR INSTALAÇÃO DAS DEPENDÊNCIAS
+   ─────────────────────────────────────
+   pip list
+   
+   Deve mostrar: Flask, pandas, openpyxl, Werkzeug
+
+3. EXECUTAR O SISTEMA
+   ───────────────────
+   python app.py
+
+4. ACESSAR NO NAVEGADOR
+   ─────────────────────
+   http://localhost:5000
+
+═══════════════════════════════════════════════════════════════
+
+IMPORTANTE: SEMPRE ATIVE O VENV ANTES DE EXECUTAR!
+────────────────────────────────────────────────────
+
+Se não ativar o venv, o Python usará o interpretador global
+e não encontrará as dependências instaladas.
+
+═══════════════════════════════════════════════════════════════
+
+ESTRUTURA DE ARQUIVOS NECESSÁRIOS:
+─────────────────────────────────────
+
+✓ app.py (principal)
+✓ requirements.txt
+✓ app/services/data_processor.py
+✓ app/services/chart_generator.py
+✓ app/services/excel_exporter.py
+✓ app/templates/index.html
+✓ app/templates/dashboard.html
+✓ pasta uploads/ (criada automaticamente)
+
+═══════════════════════════════════════════════════════════════
+
+FORMATO DOS ARQUIVOS EXCEL:
+─────────────────────────────
+
+CONTAGEM.XLSX deve ter:
+  - ITEM
+  - REFERENCIA
+  - DESCRICAO
+  - N33, N34, N35... N47 (tamanhos)
+
+ESTOQUE GERAL.XLSX deve ter:
+  - ITEM
+  - REFERENCIA
+  - DESCRICAO
+  - N33, N34, N35... N47 (tamanhos)
+
+═══════════════════════════════════════════════════════════════
+
+FUNCIONALIDADES:
+─────────────────
+
+✓ Upload de arquivos Excel
+✓ Comparação por grade (N33-N47)
+✓ Filtro por descrição (ex: "bota pvc")
+✓ Dashboard com 4 gráficos interativos
+✓ Tabela de itens com diferenças
+✓ Exportação para Excel formatado
+
+═══════════════════════════════════════════════════════════════
+
+SOLUÇÃO DE PROBLEMAS:
+──────────────────────
+
+Erro "ModuleNotFoundError: No module named 'flask'"
+→ Certifique-se de ter ativado o venv antes de executar
+
+Erro ao instalar dependências:
+→ Use: pip install Flask pandas openpyxl Werkzeug
+
+═══════════════════════════════════════════════════════════════
